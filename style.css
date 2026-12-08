@@ -40,3 +40,5 @@ th{background:var(--soft);font-weight:600}
 footer{border-top:1px solid var(--line);margin-top:56px;padding:28px 0 40px;color:var(--muted);font-size:14px}
 footer a{color:var(--muted)}
 footer .links{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:10px}
+a.cv{display:inline-block;margin:2px 0;padding:8px 16px;border-radius:999px;background:var(--brand);color:#fff;text-decoration:none;font-weight:600}
+a.cv:hover{filter:brightness(1.08)}
