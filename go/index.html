@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer-when-downgrade">
+<title>Opening… · Morocco Pocket Guide</title>
+<link rel="stylesheet" href="../style.css">
+<script>
+/*
+  Outgoing hotel and tour links used by the Android app:
+    /go/?t=stay&c=marrakech&l=fr   -> Booking.com
+    /go/?t=tours&c=marrakech&l=fr  -> Civitatis
+  Change the links HERE (CJ deep link for Booking, ?aid= for Civitatis): every installed app follows at once.
+*/
+var CIVITATIS_AID = '';  // Civitatis affiliate number, when provided
+function booking(city) {   // swap for the CJ deep link once Booking.com approves
+  return 'https://www.booking.com/searchresults.html?ss=' + encodeURIComponent(city + ', Morocco');
+}
+var CITY = {
+  marrakech:   { name: 'Marrakech',   cv: { en: 'marrakech',  fr: 'marrakech',  es: 'marrakech' } },
+  casablanca:  { name: 'Casablanca',  cv: { en: 'casablanca', fr: 'casablanca', es: 'casablanca' } },
+  fes:         { name: 'Fes',         cv: { en: 'fez',        fr: 'fes',        es: 'fez' } },
+  rabat:       { name: 'Rabat',       cv: { en: 'rabat',      fr: 'rabat',      es: 'rabat' } },
+  tangier:     { name: 'Tangier',     cv: { en: 'tangier',    fr: 'tanger',     es: 'tanger' } },
+  agadir:      { name: 'Agadir',      cv: { en: 'agadir',     fr: 'agadir',     es: 'agadir' } },
+  essaouira:   { name: 'Essaouira',   cv: { en: 'essaouira',  fr: 'essaouira',  es: 'esauira' } },
+  chefchaouen: { name: 'Chefchaouen', cv: { en: 'chefchaouen', fr: 'chefchaouen', es: 'chefchaouen' } }
+};
+function target() {
+  var q = new URLSearchParams(location.search);
+  var c = CITY[q.get('c')] || CITY.marrakech;
+  var l = { en: 1, fr: 1, es: 1 }[q.get('l')] ? q.get('l') : 'en';
+  if (q.get('t') === 'tours') {
+    return 'https://www.civitatis.com/' + l + '/' + c.cv[l] + '/' + (CIVITATIS_AID ? '?aid=' + CIVITATIS_AID : '');
+  }
+  return booking(c.name) + '&lang=' + ({ en: 'en-gb', fr: 'fr', es: 'es' })[l];
+}
+var url = target();
+location.replace(url);
+</script>
+</head>
+<body>
+<main class="wrap" style="padding:48px 16px;text-align:center">
+  <p>Opening… <a id="go" href="../">Continue</a></p>
+</main>
+<script>document.getElementById('go').href = url;</script>
+</body>
+</html>
