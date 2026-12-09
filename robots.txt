@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://moroccopocketguide.github.io/sitemap.xml
