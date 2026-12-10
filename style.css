@@ -84,3 +84,7 @@ aside.plan .hero-btns{margin:0}
   .hero-btns .cta{flex:1 1 100%;text-align:center}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}.cta:hover,.card.city:hover{transform:none}}
+.testers{background:var(--soft);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin:8px 0 32px}
+.testers h2{margin-top:0}
+.testers .steps{list-style:none;padding:0;margin:16px 0;display:flex;flex-wrap:wrap;gap:12px}
+.testers .small{color:var(--muted);font-size:14px;margin:0}
