@@ -11,7 +11,7 @@
     }
   },
   "offers": {
-    "stay": { "name": "Booking.com", "url": "https://www.booking.com/searchresults.html?ss={cityName}%2C%20Morocco&lang={map:bk}", "wrap": "" },
+    "stay": { "name": "Booking.com", "url": "https://www.booking.com/searchresults.html?ss={cityName}%2C%20Morocco&lang={map:bk}", "wrap": "https://www.anrdoezrs.net/click-101953564-15734352?sid={sid}&url={u}" },
     "tours": { "name": "Civitatis", "url": "https://www.civitatis.com/{lang}/{map:civ}/", "wrap": "" },
     "transfer": { "name": "Welcome Pickups", "url": "https://www.welcomepickups.com/{city}/", "wrap": "", "cities": ["marrakech", "casablanca", "fes", "rabat", "tangier", "agadir"] },
     "esim": { "name": "Airalo", "url": "https://www.airalo.com/morocco-esim", "wrap": "" },

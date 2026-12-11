@@ -28,7 +28,7 @@ var slot = q.get('t') === 'tours' ? 'tours' : 'stay';
 var CTA = { en: 'Continue to ', fr: 'Continuer vers ', es: 'Continuar a ' };
 // Used only if links.json cannot be read
 var FALLBACK = { v: 1, maps: { bk: { en: 'en-gb', fr: 'fr', es: 'es' }, civ: { en: { fes: 'fez' }, fr: { tangier: 'tanger' }, es: { fes: 'fez', tangier: 'tanger', essaouira: 'esauira' } } },
-  offers: { stay: { name: 'Booking.com', url: 'https://www.booking.com/searchresults.html?ss={cityName}%2C%20Morocco&lang={map:bk}' },
+  offers: { stay: { name: 'Booking.com', url: 'https://www.booking.com/searchresults.html?ss={cityName}%2C%20Morocco&lang={map:bk}', wrap: 'https://www.anrdoezrs.net/click-101953564-15734352?sid={sid}&url={u}' },
             tours: { name: 'Civitatis', url: 'https://www.civitatis.com/{lang}/{map:civ}/' } } };
 
 function fill(t, cfg, x) {
