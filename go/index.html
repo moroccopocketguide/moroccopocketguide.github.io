@@ -7,44 +7,60 @@
 <meta name="referrer" content="no-referrer-when-downgrade">
 <title>Opening… · Morocco Pocket Guide</title>
 <link rel="stylesheet" href="../style.css">
-<script>
-/*
-  Outgoing hotel and tour links used by the Android app:
-    /go/?t=stay&c=marrakech&l=fr   -> Booking.com
-    /go/?t=tours&c=marrakech&l=fr  -> Civitatis
-  Change the links HERE (CJ deep link for Booking, ?aid= for Civitatis): every installed app follows at once.
-*/
-var CIVITATIS_AID = '';  // Civitatis affiliate number, when provided
-function booking(city) {   // swap for the CJ deep link once Booking.com approves
-  return 'https://www.booking.com/searchresults.html?ss=' + encodeURIComponent(city + ', Morocco');
-}
-var CITY = {
-  marrakech:   { name: 'Marrakech',   cv: { en: 'marrakech',  fr: 'marrakech',  es: 'marrakech' } },
-  casablanca:  { name: 'Casablanca',  cv: { en: 'casablanca', fr: 'casablanca', es: 'casablanca' } },
-  fes:         { name: 'Fes',         cv: { en: 'fez',        fr: 'fes',        es: 'fez' } },
-  rabat:       { name: 'Rabat',       cv: { en: 'rabat',      fr: 'rabat',      es: 'rabat' } },
-  tangier:     { name: 'Tangier',     cv: { en: 'tangier',    fr: 'tanger',     es: 'tanger' } },
-  agadir:      { name: 'Agadir',      cv: { en: 'agadir',     fr: 'agadir',     es: 'agadir' } },
-  essaouira:   { name: 'Essaouira',   cv: { en: 'essaouira',  fr: 'essaouira',  es: 'esauira' } },
-  chefchaouen: { name: 'Chefchaouen', cv: { en: 'chefchaouen', fr: 'chefchaouen', es: 'chefchaouen' } }
-};
-function target() {
-  var q = new URLSearchParams(location.search);
-  var c = CITY[q.get('c')] || CITY.marrakech;
-  var l = { en: 1, fr: 1, es: 1 }[q.get('l')] ? q.get('l') : 'en';
-  if (q.get('t') === 'tours') {
-    return 'https://www.civitatis.com/' + l + '/' + c.cv[l] + '/' + (CIVITATIS_AID ? '?aid=' + CIVITATIS_AID : '');
-  }
-  return booking(c.name) + '&lang=' + ({ en: 'en-gb', fr: 'fr', es: 'es' })[l];
-}
-var url = target();
-location.replace(url);
-</script>
 </head>
 <body>
 <main class="wrap" style="padding:48px 16px;text-align:center">
-  <p>Opening… <a id="go" href="../">Continue</a></p>
+  <p id="msg">Opening…</p>
+  <p><a id="go" class="cta" href="../">Continue</a></p>
 </main>
-<script>document.getElementById('go').href = url;</script>
+<script>
+/*
+  Outgoing partner links of the Android app v1.8 (v1.9+ opens partners directly):
+    /go/?t=stay&c=marrakech&l=fr  and  /go/?t=tours&c=marrakech&l=fr
+  The links come from ../links.json, the same file the app reads: edit THAT file.
+  An offer with "click": true shows a button instead of redirecting (Expedia rule 5.1.1).
+*/
+var NAMES = { marrakech: 'Marrakech', casablanca: 'Casablanca', fes: 'Fes', rabat: 'Rabat', tangier: 'Tangier', agadir: 'Agadir', essaouira: 'Essaouira', chefchaouen: 'Chefchaouen' };
+var q = new URLSearchParams(location.search);
+var cid = NAMES[q.get('c')] ? q.get('c') : 'marrakech';
+var lang = { en: 1, fr: 1, es: 1 }[q.get('l')] ? q.get('l') : 'en';
+var slot = q.get('t') === 'tours' ? 'tours' : 'stay';
+var CTA = { en: 'Continue to ', fr: 'Continuer vers ', es: 'Continuar a ' };
+// Used only if links.json cannot be read
+var FALLBACK = { v: 1, maps: { bk: { en: 'en-gb', fr: 'fr', es: 'es' }, civ: { en: { fes: 'fez' }, fr: { tangier: 'tanger' }, es: { fes: 'fez', tangier: 'tanger', essaouira: 'esauira' } } },
+  offers: { stay: { name: 'Booking.com', url: 'https://www.booking.com/searchresults.html?ss={cityName}%2C%20Morocco&lang={map:bk}' },
+            tours: { name: 'Civitatis', url: 'https://www.civitatis.com/{lang}/{map:civ}/' } } };
+
+function fill(t, cfg, x) {
+  var maps = cfg.maps || {};
+  return String(t).replace(/\{(\w+)(?::(\w+))?\}/g, function (m, k, a) {
+    if (k === 'map') { var v = (maps[a] || {})[lang]; return encodeURIComponent(typeof v === 'string' ? v : (v && typeof v === 'object' && v[cid]) || cid); }
+    var w = k === 'city' ? cid : k === 'cityName' ? NAMES[cid] : k === 'lang' ? lang : x[k];
+    return w == null ? '' : encodeURIComponent(w);
+  });
+}
+function resolve(cfg) {
+  var base = cfg && cfg.v === 1 && cfg.offers && cfg.offers[slot];
+  if (!base) return null;
+  var o = Object.assign({}, base, base[lang] && typeof base[lang] === 'object' ? base[lang] : {});
+  if (o.off || !o.url) return null;
+  var sid = 'go_' + slot + '_' + cid;
+  var u = fill(o.url, cfg, { sid: sid, q: '' });
+  if (o.wrap) u = fill(o.wrap, cfg, { sid: sid, u: u });
+  return /^https:\/\/\S+$/.test(u) ? { url: u, name: o.name || '', click: !!o.click } : null;
+}
+function send(r) {
+  if (!r) r = resolve(FALLBACK);
+  var a = document.getElementById('go');
+  a.href = r.url;
+  a.textContent = (CTA[lang] || CTA.en) + r.name;
+  if (r.click) { document.getElementById('msg').textContent = ''; a.rel = 'sponsored noopener'; }
+  else location.replace(r.url);
+}
+fetch('../links.json', { cache: 'no-store' })
+  .then(function (res) { return res.ok ? res.json() : null; })
+  .catch(function () { return null; })
+  .then(function (cfg) { send(resolve(cfg)); });
+</script>
 </body>
 </html>

@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "updated": "2026-12-11",
+  "_doc": "Partner links read by the app (v1.9+, refreshed every 6 h) and by /go/ (v1.8). Placeholders: {city} = city id, {cityName} = English city name, {lang} = en|fr|es, {map:NAME} = maps.NAME[lang] (a string, or an object per city id, else the city id), {q} = experience search text, {sid} = placement id like app_home_marrakech, {u} = the destination URL (only inside wrap). wrap = affiliate wrapper around the destination, for example a CJ deep link with url={u}; empty = open the url as it is. off = hide the offer. cities = show it only in these cities. click = /go/ shows a button instead of redirecting (Expedia rule 5.1.1). A block named en, fr or es overrides any field for that language. Links must start with https://.",
+  "maps": {
+    "bk": { "en": "en-gb", "fr": "fr", "es": "es" },
+    "civ": {
+      "en": { "fes": "fez" },
+      "fr": { "tangier": "tanger" },
+      "es": { "fes": "fez", "tangier": "tanger", "essaouira": "esauira" }
+    }
+  },
+  "offers": {
+    "stay": { "name": "Booking.com", "url": "https://www.booking.com/searchresults.html?ss={cityName}%2C%20Morocco&lang={map:bk}", "wrap": "" },
+    "tours": { "name": "Civitatis", "url": "https://www.civitatis.com/{lang}/{map:civ}/", "wrap": "" },
+    "transfer": { "name": "Welcome Pickups", "url": "https://www.welcomepickups.com/{city}/", "wrap": "", "cities": ["marrakech", "casablanca", "fes", "rabat", "tangier", "agadir"] },
+    "esim": { "name": "Airalo", "url": "https://www.airalo.com/morocco-esim", "wrap": "" },
+    "car": { "name": "Discover Cars", "url": "https://www.discovercars.com/morocco", "wrap": "" },
+    "train": { "name": "ONCF", "url": "https://www.oncf-voyages.ma/", "wrap": "" },
+    "insurance": { "name": "", "url": "", "wrap": "", "off": true }
+  }
+}
