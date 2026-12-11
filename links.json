@@ -16,7 +16,7 @@
     "transfer": { "name": "Welcome Pickups", "url": "https://www.welcomepickups.com/{city}/", "wrap": "", "cities": ["marrakech", "casablanca", "fes", "rabat", "tangier", "agadir"] },
     "esim": { "name": "Airalo", "url": "https://www.airalo.com/morocco-esim", "wrap": "" },
     "car": { "name": "Discover Cars", "url": "https://www.discovercars.com/morocco", "wrap": "" },
-    "train": { "name": "ONCF test", "url": "https://www.oncf-voyages.ma/", "wrap": "" },
+    "train": { "name": "ONCF", "url": "https://www.oncf-voyages.ma/", "wrap": "" },
     "insurance": { "name": "", "url": "", "wrap": "", "off": true }
   }
 }
