@@ -90,3 +90,4 @@ aside.plan .hero-btns{margin:0}
 .testers h2{margin-top:0}
 .testers .steps{list-style:none;padding:0;margin:16px 0;display:flex;flex-wrap:wrap;gap:12px}
 .testers .small{color:var(--muted);font-size:14px;margin:0}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 16px}
