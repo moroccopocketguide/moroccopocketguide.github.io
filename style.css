@@ -86,8 +86,11 @@ aside.plan .hero-btns{margin:0}
   .hero-btns .cta{flex:1 1 100%;text-align:center}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}.cta:hover,.card.city:hover{transform:none}}
-.testers{background:var(--soft);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin:8px 0 32px}
-.testers h2{margin-top:0}
-.testers .steps{list-style:none;padding:0;margin:16px 0;display:flex;flex-wrap:wrap;gap:12px}
-.testers .small{color:var(--muted);font-size:14px;margin:0}
+/* The app on Google Play (home pages) */
+.getapp{display:flex;gap:20px;align-items:flex-start;background:var(--soft);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin:8px 0 32px}
+.getapp img{border-radius:16px;flex:none}
+.getapp h2{margin:0 0 8px;line-height:1.25}
+.getapp p{margin:0 0 16px}
+.getapp .small{color:var(--muted);font-size:14px;margin:0}
+@media (max-width:560px){.getapp{flex-direction:column;gap:14px;padding:20px}.getapp .cta{display:block;text-align:center}}
 .btnrow{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 16px}
