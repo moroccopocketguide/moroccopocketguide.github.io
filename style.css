@@ -88,6 +88,7 @@ aside.plan .hero-btns{margin:0}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}.cta:hover,.card.city:hover{transform:none}}
 /* The app on Google Play (home pages) */
 .getapp{display:flex;gap:20px;align-items:flex-start;background:var(--soft);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin:8px 0 32px}
+article .getapp{margin:24px 0 32px}
 .getapp img{border-radius:16px;flex:none}
 .getapp h2{margin:0 0 8px;line-height:1.25}
 .getapp p{margin:0 0 16px}
